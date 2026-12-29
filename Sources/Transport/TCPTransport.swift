@@ -141,7 +141,7 @@ public class TCPTransport: Transport {
         if !isRunning {
             return
         }
-        connection?.receive(minimumIncompleteLength: 2, maximumLength: 4096, completion: {[weak self] (data, context, isComplete, error) in
+        connection?.receive(minimumIncompleteLength: 1, maximumLength: 4096, completion: {[weak self] (data, context, isComplete, error) in
             guard let s = self else {return}
             if let data = data {
                 s.delegate?.connectionChanged(state: .receive(data))
